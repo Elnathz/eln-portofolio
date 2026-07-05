@@ -27,8 +27,8 @@ const projectsData: Project[] = [
     id: "1",
     title: "Seapedia",
     description:
-      "Platform marketplace untuk mahasiswa.",
-    tags: ["Vue.js", "TypeScript", "Laravel", "Web Development", "MySQL", "Docker"],
+      'Seapedia adalah platform marketplace kampus multi-role yang mengintegrasikan Pembeli, Penjual, Driver Pengirim, dan Admin dalam satu ekosistem terpadu. Fitur utama mencakup single-store checkout, e-wallet terintegrasi dengan transaksi aman, sistem diskon ganda (Promo + Voucher), penentuan ongkir dinamis berbasis jarak koordinat peta (Leaflet Maps) & berat barang, serta fitur "Time Machine" untuk simulasi otomatisasi pembatalan & pengembalian dana (auto-refund) instan jika pengiriman melewati batas waktu SLA.',
+    tags: ["Laravel", "TypeScript", "Vue.js", "Inertia.js", "Tailwind CSS", "MySQL", "Docker", "Leaflet Maps"],
     image_url: "/projects/seapedia.png",
     live_url: "https://seapedia.web.id",
     github_url: "https://github.com/Elnathz/seapedia",
