@@ -195,6 +195,24 @@ export default function ProjectsSection() {
                       </span>
                     )}
                   </div>
+
+                  {/* Links Availability Indicators */}
+                  {(project.live_url || project.github_url) && (
+                    <div className="mt-4 flex flex-wrap items-center gap-3 pt-3 border-t border-dark-border/40 text-[11px] font-medium text-cream/40">
+                      {project.live_url && (
+                        <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
+                          <ExternalLink size={12} className="text-sage" />
+                          <span>Live Preview</span>
+                        </span>
+                      )}
+                      {project.github_url && (
+                        <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
+                          <Github size={12} className="text-cream/40 group-hover:text-sage/60" />
+                          <span>Source Code</span>
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.div>
