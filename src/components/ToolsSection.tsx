@@ -26,6 +26,7 @@ const tools = [
   { icon: SiHtml5, name: "HTML5", color: "#E34F26" },
   { icon: SiCss, name: "CSS3", color: "#1572B6" },
   { icon: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
+  { icon: SiTypescript, name: "TypeScript", color: "#3178C6" },
   { icon: SiPhp, name: "PHP", color: "#777BB4" },
   { icon: SiLaravel, name: "Laravel", color: "#FF2D20" },
   { icon: SiReact, name: "React", color: "#61DAFB" },
