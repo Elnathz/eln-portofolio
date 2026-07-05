@@ -1,21 +1,21 @@
 import HeroSection from "@/components/HeroSection";
-import EducationSection from "@/components/EducationSection";
+import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import SkillsSection from "@/components/SkillsSection";
-import StatsSection from "@/components/StatsSection";
-import ProjectsSection from "@/components/ProjectsSection";
 import ToolsSection from "@/components/ToolsSection";
+import StatsSection from "@/components/StatsSection";
+import EducationSection from "@/components/EducationSection";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
-      <EducationSection />
+      <ProjectsSection />
       <ExperienceSection />
       <SkillsSection />
-      <StatsSection />
-      <ProjectsSection />
       <ToolsSection />
+      <StatsSection />
+      <EducationSection />
     </>
   );
 }
