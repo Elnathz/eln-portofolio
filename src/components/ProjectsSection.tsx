@@ -30,7 +30,7 @@ const projectsData: Project[] = [
     description:
       'Rangkul adalah platform pendampingan lansia (aging in place) berbasis komunitas yang menghubungkan lansia dengan Helper lokal terverifikasi oleh Koordinator RT/RW setempat. Fitur utama mencakup verifikasi hiperlokal berlapis, state machine kunjungan dengan conditional update, sistem escrow terintegrasi Midtrans dengan skema bagi hasil, dan pemantauan kondisi harian lansia (Health Snapshot) yang transparan.',
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Zod", "Shadcn UI"],
-    image_url: "/projects/rangkul.png",
+    image_url: "",
     live_url: "https://rangkul.vercel.app",
     github_url: "https://github.com/Elnathz/rangkul",
     category: "Web Development",
@@ -225,9 +225,9 @@ export default function ProjectsSection() {
                     />
                   ) : (
                     <div
-                      className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${gradients[index % gradients.length]}`}
+                      className={`absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br ${gradients[index % gradients.length]}`}
                     >
-                      <div className="h-12 w-12 rounded-xl border border-sage/30 bg-sage/20 transition-transform duration-500 group-hover:scale-110" />
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-sage/80">Sedang Dikembangkan</span>
                     </div>
                   )}
                   {/* Overlay Gradient */}
@@ -330,7 +330,8 @@ export default function ProjectsSection() {
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent" />
                     </div>
                   ) : (
-                    <div className="relative aspect-[21/9] w-full bg-gradient-to-br from-sage/10 to-sage-dark/10">
+                    <div className="relative flex aspect-[21/9] w-full flex-col items-center justify-center bg-gradient-to-br from-sage/10 to-sage-dark/10">
+                      <span className="text-xs font-bold uppercase tracking-widest text-sage/80">Sedang Dikembangkan</span>
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent" />
                     </div>
                   )}
