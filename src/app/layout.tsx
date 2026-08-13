@@ -32,12 +32,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${jakarta.variable} ${jakarta.className} antialiased`}
+        className={`${jakarta.variable} ${jakarta.className} antialiased bg-dark text-cream`}
         suppressHydrationWarning
       >
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <div className="relative flex min-h-screen flex-col overflow-x-hidden w-full">
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

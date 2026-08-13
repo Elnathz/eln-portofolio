@@ -29,6 +29,10 @@ html {
   font-size: 120%;
 }
 
+html, body {
+  overflow-x: hidden;
+}
+
 @media (max-width: 768px) {
   html {
     font-size: 100%;

@@ -32,7 +32,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-xl"
+          className="max-w-xl text-center md:text-left"
         >
 
           <h1 className="mb-4 text-4xl font-bold leading-tight text-cream md:text-6xl">
@@ -52,7 +52,7 @@ export default function HeroSection() {
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap justify-center gap-4 md:justify-start">
             <a
               href="#projects"
               className="group flex items-center gap-2 rounded-full bg-sage px-7 py-3 text-sm font-semibold text-dark transition-all duration-300 hover:bg-sage-light hover:shadow-lg hover:shadow-sage/20"
@@ -71,6 +71,27 @@ export default function HeroSection() {
               Download CV
             </a>
           </div>
+
+          {/* Mobile Social Links */}
+          <div className="mt-8 flex justify-center gap-4 lg:hidden">
+            {[
+              { icon: FaFacebookF, href: "https://web.facebook.com/farros.rifantiarno", name: "Facebook" },
+              { icon: FaInstagram, href: "https://www.instagram.com/frrosrift_", name: "Instagram" },
+              { icon: FaGithub, href: "https://github.com/Elnathz", name: "GitHub" },
+              { icon: FaLinkedinIn, href: "https://www.linkedin.com/in/farros-rifantiarno-ramadhani-50840a2a9/", name: "LinkedIn" },
+            ].map((social, i) => (
+              <a
+                key={i}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="group relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-dark-card border border-dark-border text-cream/70 transition-all hover:-translate-y-1 hover:border-sage hover:bg-sage/10 hover:text-sage hover:shadow-[0_8px_16px_-6px_rgba(163,186,167,0.3)]"
+              >
+                <social.icon size={18} className="transition-transform group-hover:scale-110" />
+              </a>
+            ))}
+          </div>
         </motion.div>
 
         {/* Right Section - Profile Image */}
@@ -83,7 +104,7 @@ export default function HeroSection() {
           {/* Glow backdrop behind the image */}
           <div className="absolute left-1/2 top-1/2 z-0 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 animate-pulse-ring rounded-full bg-gradient-to-br from-sage/40 to-sage-dark/20 blur-[80px] transition-all duration-700 group-hover:h-[350px] group-hover:w-[350px] md:h-[500px] md:w-[500px] md:group-hover:h-[550px] md:group-hover:w-[550px] lg:h-[600px] lg:w-[600px] lg:group-hover:h-[650px] lg:group-hover:w-[650px]" />
           
-          <div className="relative z-10 h-[400px] w-[400px] md:h-[700px] md:w-[600px] lg:h-[800px] lg:w-[700px]">
+          <div className="relative z-10 h-[320px] w-[320px] sm:h-[400px] sm:w-[400px] md:h-[700px] md:w-[600px] lg:h-[800px] lg:w-[700px]">
             <Image 
               src="/heros.png" 
               alt="Farros Rifantiarno Ramadhani"
