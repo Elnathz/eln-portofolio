@@ -85,7 +85,7 @@ const projectsData: Project[] = [
     description:
       "Aplikasi web berbasis Streamlit untuk mendeteksi emosi ucapan (Speech Emotion Recognition) menggunakan arsitektur WavLM v7 yang diintegrasikan dengan transkrip teks otomatis Whisper STT.",
     tags: ["Python", "Streamlit", "WavLM", "Whisper STT", "PyTorch"],
-    image_url: "/projects/clustering.png",
+    image_url: "/projects/speechemotion.png",
     live_url: "https://emotionrecognitionspeech.streamlit.app",
     github_url: "https://github.com/Elnathz/speech-emotion-recognition",
     category: "Machine Learning",
