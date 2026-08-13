@@ -12,6 +12,7 @@ interface Project {
   image_url: string;
   live_url: string;
   github_url: string;
+  category: string;
 }
 
 const gradients = [
@@ -25,6 +26,17 @@ const gradients = [
 const projectsData: Project[] = [
   {
     id: "1",
+    title: "Rangkul",
+    description:
+      'Rangkul adalah platform pendampingan lansia (aging in place) berbasis komunitas yang menghubungkan lansia dengan Helper lokal terverifikasi oleh Koordinator RT/RW setempat. Fitur utama mencakup verifikasi hiperlokal berlapis, state machine kunjungan dengan conditional update, sistem escrow terintegrasi Midtrans dengan skema bagi hasil, dan pemantauan kondisi harian lansia (Health Snapshot) yang transparan.',
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Zod", "Shadcn UI"],
+    image_url: "/projects/rangkul.png",
+    live_url: "https://rangkul.vercel.app",
+    github_url: "https://github.com/Elnathz/rangkul",
+    category: "Web Development",
+  },
+  {
+    id: "2",
     title: "Seapedia",
     description:
       'Seapedia adalah platform marketplace kampus multi-role yang mengintegrasikan Pembeli, Penjual, Driver Pengirim, dan Admin dalam satu ekosistem terpadu. Fitur utama mencakup single-store checkout, e-wallet terintegrasi dengan transaksi aman, sistem diskon ganda (Promo + Voucher), penentuan ongkir dinamis berbasis jarak koordinat peta (Leaflet Maps) & berat barang, serta fitur "Time Machine" untuk simulasi otomatisasi pembatalan & pengembalian dana (auto-refund) instan jika pengiriman melewati batas waktu SLA.',
@@ -32,9 +44,10 @@ const projectsData: Project[] = [
     image_url: "/projects/seapedia.png",
     live_url: "https://seapedia.web.id",
     github_url: "https://github.com/Elnathz/seapedia",
+    category: "Web Development",
   },
   {
-    id: "2",
+    id: "3",
     title: "MegaMart E-Commerce",
     description:
       "Platform marketplace e-commerce berbasis VILT Stack (Vue 3, Inertia.js, Laravel 12, Tailwind CSS) dengan fitur checkout lengkap, flash sale, sistem retur, manajemen pesanan, dan dashboard admin berbasis data.",
@@ -42,9 +55,10 @@ const projectsData: Project[] = [
     image_url: "/projects/megamart.png",
     live_url: "",
     github_url: "https://github.com/Elnathz/e-commerce",
+    category: "Web Development",
   },
   {
-    id: "3",
+    id: "4",
     title: "Bangkit Usaha UMKM Marketplace",
     description:
       "Aplikasi mobile marketplace untuk UMKM dengan fitur lengkap berbasis Flutter.",
@@ -52,9 +66,32 @@ const projectsData: Project[] = [
     image_url: "/projects/bangkitusaha.jpeg",
     live_url: "",
     github_url: "https://github.com/Elnathz/BangkitUsahaFlutter",
+    category: "Mobile Development",
   },
   {
-    id: "4",
+    id: "7",
+    title: "Case Closed Web",
+    description:
+    "Website Blog interaktif yang dibangun menggunakan framework Laravel dan MySQL.",
+    tags: ["Laravel", "MySQL", "PHP"],
+    image_url: "/projects/webblog.png",
+    live_url: "",
+    github_url: "https://github.com/Elnathz/CaseClosedWeb",
+    category: "Web Development",
+  },
+  {
+    id: "6",
+    title: "Speech Emotion Recognition",
+    description:
+      "Aplikasi web berbasis Streamlit untuk mendeteksi emosi ucapan (Speech Emotion Recognition) menggunakan arsitektur WavLM v7 yang diintegrasikan dengan transkrip teks otomatis Whisper STT.",
+    tags: ["Python", "Streamlit", "WavLM", "Whisper STT", "PyTorch"],
+    image_url: "/projects/clustering.png",
+    live_url: "https://emotionrecognitionspeech.streamlit.app",
+    github_url: "https://github.com/Elnathz/speech-emotion-recognition",
+    category: "Machine Learning",
+  },
+  {
+    id: "8",
     title: "Clustering Gempa Indonesia",
     description:
       "Clustering gempa di indonesia berdasarkan metode K-Means dengan visualisasi interaktif.",
@@ -62,23 +99,19 @@ const projectsData: Project[] = [
     image_url: "/projects/clustering.png",
     live_url: "https://clusteringgempaindonesia.streamlit.app",
     github_url: "https://github.com/Elnathz/ClusteringGempa",
-  },
-  {
-    id: "5",
-    title: "Case Closed Web",
-    description:
-      "Website Blog interaktif yang dibangun menggunakan framework Laravel dan MySQL.",
-    tags: ["Laravel", "MySQL", "PHP"],
-    image_url: "/projects/webblog.png",
-    live_url: "",
-    github_url: "https://github.com/Elnathz/CaseClosedWeb",
+    category: "Machine Learning",
   },
 ];
 
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeTab, setActiveTab] = useState<string>("All");
 
-  const projects = projectsData;
+  const categories = ["All", "Web Development", "Machine Learning", "Mobile Development"];
+  
+  const filteredProjects = activeTab === "All" 
+    ? projectsData 
+    : projectsData.filter((p) => p.category === activeTab);
 
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -135,18 +168,52 @@ export default function ProjectsSection() {
           </a>
         </motion.div>
 
+        {/* Tabs */}
+        <div className="mb-12 flex w-full justify-start overflow-x-auto px-6 pb-4 sm:justify-center sm:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="inline-flex flex-nowrap items-center gap-1 rounded-full border border-sage/10 bg-dark-card/60 p-1.5 backdrop-blur-xl shadow-inner">
+            {categories.map((category) => {
+              const isActive = activeTab === category;
+              return (
+                <button
+                  key={category}
+                  onClick={() => setActiveTab(category)}
+                  className={`relative whitespace-nowrap rounded-full px-6 py-2.5 text-sm font-medium transition-colors duration-300 sm:text-base ${
+                    isActive ? "text-dark" : "text-cream/60 hover:text-cream"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="active-pill"
+                      className="absolute inset-0 rounded-full bg-sage shadow-md shadow-sage/30"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Project Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <motion.div
-              onClick={() => setSelectedProject(project)}
-              key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group cursor-pointer"
-            >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                onClick={() => setSelectedProject(project)}
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+                className="group cursor-pointer"
+              >
               <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-dark-border bg-dark-card transition-all duration-300 hover:-translate-y-2 hover:border-sage/40 hover:shadow-xl hover:shadow-sage/5">
                 {/* Project Image */}
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-dark">
@@ -216,8 +283,9 @@ export default function ProjectsSection() {
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Project Modal */}
