@@ -19,6 +19,9 @@ import {
   SiPhp,
   SiCplusplus,
   SiVuedotjs,
+  SiSupabase,
+  SiDocker,
+  SiMysql,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 
@@ -29,10 +32,14 @@ const tools = [
   { icon: SiTypescript, name: "TypeScript", color: "#3178C6" },
   { icon: SiPhp, name: "PHP", color: "#777BB4" },
   { icon: SiLaravel, name: "Laravel", color: "#FF2D20" },
+  { icon: SiMysql, name: "MySQL", color: "#4479A1" },
   { icon: SiReact, name: "React", color: "#61DAFB" },
+  { icon: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
   { icon: SiVuedotjs, name: "Vue.js", color: "#4FC08D" },
   { icon: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
   { icon: SiNodedotjs, name: "Node.js", color: "#339933" },
+  { icon: SiSupabase, name: "Supabase", color: "#3ECF8E" },
+  { icon: SiDocker, name: "Docker", color: "#2496ED" },
   { icon: SiFlutter, name: "Flutter", color: "#02569B" },
   { icon: SiJupyter, name: "Jupyter", color: "#F37626" },
   { icon: SiGit, name: "Git", color: "#F05032" },
