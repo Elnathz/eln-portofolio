@@ -34,12 +34,6 @@ export default function HeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="max-w-xl"
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-sage/20 bg-sage/5 px-4 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-sage animate-pulse" />
-            <span className="text-xs font-medium text-sage">
-            Currently Focusing on Developing E-Commerce   
-            </span>
-          </div>
 
           <h1 className="mb-4 text-4xl font-bold leading-tight text-cream md:text-6xl">
             I am{" "}
