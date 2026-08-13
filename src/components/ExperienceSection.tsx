@@ -110,6 +110,19 @@ const experienceData: Experience[] = [
 
 const certificateData: Experience[] = [
   {
+    id: 106,
+    title: "IBM Skillsbuild University Education IT - AI Agentic for Programming",
+    role: "Sertifikat & Transkrip",
+    credentialId: "00579/H8/CSR/ISUE/2026",
+    credentialUrl: "https://students.hacktiv8.com/certificates/6884c578-c627-4ed7-8d63-80d84a2a4588",
+    period: "2026",
+    images: [
+      { src: "/certificates/ibmskillsbuild/sertifikat.webp", caption: "Sertifikat IBM SkillsBuild" },
+      { src: "/certificates/ibmskillsbuild/transkripnilai1.webp", caption: "Transkrip Nilai (Halaman 1)" },
+      { src: "/certificates/ibmskillsbuild/transkripnilai2.webp", caption: "Transkrip Nilai (Halaman 2)" },
+    ],
+  },
+  {
     id: 101,
     title: "IBM Machine Learning Professional Certificate",
     role: "Sertifikat Profesional",
