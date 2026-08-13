@@ -10,12 +10,12 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <ToolsSection />
       <StatsSection />
       <EducationSection />
+      <ToolsSection />
+      <SkillsSection />
+      <ProjectsSection />
+      <ExperienceSection />
     </>
   );
 }
