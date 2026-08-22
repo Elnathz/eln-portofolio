@@ -202,12 +202,12 @@ function ExperienceCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group cursor-pointer"
+      className="group h-full cursor-pointer"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onClick={() => onOpen(experience)}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-dark-border bg-dark transition-all duration-300 hover:border-sage/40 hover:shadow-xl hover:shadow-sage/5">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-dark-border bg-dark transition-all duration-300 hover:border-sage/40 hover:shadow-xl hover:shadow-sage/5">
         {/* Image area */}
         <div className="relative aspect-[4/3] w-full overflow-hidden">
           {experience.images.map((img, i) => (
@@ -248,11 +248,11 @@ function ExperienceCard({
         </div>
 
         {/* Info overlay */}
-        <div className="p-4">
-          <h3 className="text-base font-bold text-cream transition-colors group-hover:text-sage">
+        <div className="flex flex-1 flex-col p-4">
+          <h3 className="line-clamp-2 min-h-[2.5rem] text-base font-bold leading-tight text-cream transition-colors group-hover:text-sage">
             {experience.title}
           </h3>
-          <p className="mt-0.5 text-xs text-cream/50">
+          <p className="mt-0.5 text-xs text-muted">
             {experience.role} &middot; &middot; {experience.period}
           </p>
           {(experience.credentialId || experience.credentialUrl) && (
@@ -269,7 +269,7 @@ function ExperienceCard({
                   <ExternalLink size={10} />
                 </a>
               ) : (
-                <span className="font-mono text-[10px] text-cream/40">Credential ID: {experience.credentialId}</span>
+                <span className="font-mono text-[10px] text-muted">Credential ID: {experience.credentialId}</span>
               )}
             </div>
           )}
@@ -351,7 +351,7 @@ function PhotoModal({
         <div className="flex items-center justify-between border-b border-dark-border px-6 py-4">
           <div>
             <h3 className="text-lg font-bold text-cream">{experience.title}</h3>
-            <div className="mt-1 flex flex-col gap-1 text-xs text-cream/50">
+            <div className="mt-1 flex flex-col gap-1 text-xs text-muted">
               <span>{experience.role} &middot; {experience.period}</span>
               {(experience.credentialId || experience.credentialUrl) && (
                 <div className="flex items-center">
@@ -376,7 +376,7 @@ function PhotoModal({
           </div>
           <button
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-dark text-cream/60 transition-colors hover:bg-sage/10 hover:text-sage"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-dark text-muted transition-colors hover:bg-sage/10 hover:text-sage"
             aria-label="Close modal"
           >
             <X size={18} />
@@ -426,7 +426,7 @@ function PhotoModal({
         {/* Caption + pagination */}
         <div className="border-t border-dark-border px-6 py-4">
           <div className="flex items-center justify-between">
-            <p className="line-clamp-2 flex-1 pr-4 text-sm leading-relaxed text-cream/60">
+            <p className="line-clamp-2 flex-1 pr-4 text-sm leading-relaxed text-muted">
               {images[current].caption}
             </p>
             <div className="flex shrink-0 items-center justify-center rounded-full bg-sage/10 px-3 py-1 ring-1 ring-sage/30">
@@ -481,7 +481,7 @@ export default function ExperienceSection() {
             <h2 className="text-3xl font-bold text-cream md:text-4xl">
               My <span className="gradient-text">Experience</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-cream/40">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted">
               Berbagai pengalaman organisasi, kepanitiaan, dan kegiatan yang telah membentuk kemampuan saya.
             </p>
           </motion.div>
