@@ -16,10 +16,10 @@ interface Project {
 }
 
 const gradients = [
-  "from-sage/20 to-sage-dark/20",
-  "from-sage-dark/20 to-sage/20",
-  "from-sage-light/20 to-sage/20",
-  "from-sage/20 to-sage-light/20",
+  "from-dark-card to-dark",
+  "from-dark to-dark-card",
+  "from-dark-card to-dark-border",
+  "from-dark-border to-dark-card",
 ];
 
 // Hardcoded projects data
@@ -101,13 +101,41 @@ const projectsData: Project[] = [
     github_url: "https://github.com/Elnathz/ClusteringGempa",
     category: "Machine Learning",
   },
+  {
+    id: "9",
+    title: "ElnPremium Bot",
+    description:
+      "Aplikasi desktop Java Swing untuk mengelola bisnis reseller layanan premium melalui bot Telegram. Sistem ini mencakup katalog, stok akun, pesanan, pembayaran, member, broadcast, serta scheduler untuk memantau masa aktif dan status garansi.",
+    tags: ["Java", "Java Swing", "Telegram Bots API", "MySQL", "Maven"],
+    image_url: "",
+    live_url: "",
+    github_url: "https://github.com/Elnathz/TelegramResellerBot",
+    category: "Desktop Development",
+  },
+  {
+    id: "10",
+    title: "Kas-Kita",
+    description:
+      "Aplikasi manajemen kas RT berbasis web untuk mencatat iuran, memantau tunggakan, memverifikasi pembayaran, mengelola pengeluaran, dan menyusun laporan keuangan dengan role Pengurus dan Warga.",
+    tags: ["CodeIgniter 4", "PHP", "MySQL", "Bootstrap 5", "PHPUnit"],
+    image_url: "",
+    live_url: "",
+    github_url: "https://github.com/Elnathz/kas-kita",
+    category: "Web Development",
+  },
 ];
 
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState<string>("All");
 
-  const categories = ["All", "Web Development", "Machine Learning", "Mobile Development"];
+  const categories = [
+    "All",
+    "Web Development",
+    "Desktop Development",
+    "Machine Learning",
+    "Mobile Development",
+  ];
   
   const filteredProjects = activeTab === "All" 
     ? projectsData 
@@ -150,13 +178,13 @@ export default function ProjectsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-sage/20 bg-gradient-to-r from-sage/5 to-transparent p-6 sm:flex-row"
+          className="mb-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-dark-border bg-dark-card p-6 sm:flex-row"
         >
           <div>
             <h3 className="mb-1 text-lg font-semibold text-cream">
               Have any project in mind?
             </h3>
-            <p className="text-sm text-cream/50">
+            <p className="text-sm text-muted">
               Let&apos;s work together and build something amazing
             </p>
           </div>
@@ -178,7 +206,7 @@ export default function ProjectsSection() {
                   key={category}
                   onClick={() => setActiveTab(category)}
                   className={`relative whitespace-nowrap rounded-full px-6 py-2.5 text-sm font-medium transition-colors duration-300 sm:text-base ${
-                    isActive ? "text-dark" : "text-cream/60 hover:text-cream"
+                    isActive ? "text-dark" : "text-muted hover:text-cream"
                   }`}
                 >
                   {isActive && (
@@ -241,7 +269,7 @@ export default function ProjectsSection() {
                   </h3>
 
                   {project.description && (
-                    <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-cream/50">
+                    <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-muted">
                       {project.description}
                     </p>
                   )}
@@ -257,7 +285,7 @@ export default function ProjectsSection() {
                       </span>
                     ))}
                     {project.tags && project.tags.length > 3 && (
-                      <span className="flex items-center rounded-full border border-dark-border bg-dark px-2.5 py-1 text-xs font-medium text-cream/50">
+                      <span className="flex items-center rounded-full border border-dark-border bg-dark px-2.5 py-1 text-xs font-medium text-muted">
                         +{project.tags.length - 3}
                       </span>
                     )}
@@ -265,7 +293,7 @@ export default function ProjectsSection() {
 
                   {/* Links Availability Indicators */}
                   {(project.live_url || project.github_url) && (
-                    <div className="mt-4 flex flex-wrap items-center gap-3 pt-3 border-t border-dark-border/40 text-[11px] font-medium text-cream/40">
+                    <div className="mt-4 flex flex-wrap items-center gap-3 pt-3 border-t border-dark-border/40 text-[11px] font-medium text-muted">
                       {project.live_url && (
                         <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
                           <ExternalLink size={12} className="text-sage" />
@@ -274,7 +302,7 @@ export default function ProjectsSection() {
                       )}
                       {project.github_url && (
                         <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
-                          <Github size={12} className="text-cream/40 group-hover:text-sage/60" />
+                          <Github size={12} className="text-muted group-hover:text-sage/60" />
                           <span>Source Code</span>
                         </span>
                       )}
@@ -330,7 +358,7 @@ export default function ProjectsSection() {
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent" />
                     </div>
                   ) : (
-                    <div className="relative flex aspect-[21/9] w-full flex-col items-center justify-center bg-gradient-to-br from-sage/10 to-sage-dark/10">
+                    <div className="relative flex aspect-[21/9] w-full flex-col items-center justify-center bg-gradient-to-br from-dark-card to-dark">
                       <span className="text-xs font-bold uppercase tracking-widest text-sage/80">Sedang Dikembangkan</span>
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent" />
                     </div>
@@ -353,7 +381,7 @@ export default function ProjectsSection() {
                     </div>
 
                     <div className="mb-8 space-y-4">
-                      <h3 className="text-sm font-semibold uppercase tracking-wider text-cream/40">
+                      <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
                         About The Project
                       </h3>
                       <p className="text-sm leading-relaxed text-cream/70 md:text-base">
