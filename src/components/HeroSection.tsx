@@ -11,21 +11,6 @@ export default function HeroSection() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden bg-dark"
     >
-      {/* Background decorative elements */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-20 right-20 h-72 w-72 rounded-full bg-sage/5 blur-3xl" />
-        <div className="absolute bottom-20 left-20 h-96 w-96 rounded-full bg-sage-dark/5 blur-3xl" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(163,186,167,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(163,186,167,0.3) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-      </div>
-
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-6 pt-24 md:flex-row md:justify-between md:pt-0">
         {/* Left Section */}
         <motion.div
@@ -39,7 +24,7 @@ export default function HeroSection() {
             I am{" "}
             <span className="gradient-text">Farros</span> Rifantiarno Ramadhani
           </h1>
-          <p className="mb-8 text-base leading-relaxed text-cream/60 md:text-lg">
+          <p className="mb-8 text-base leading-relaxed text-muted md:text-lg">
             Informatics Engineering student, building impactful solutions across{" "}
             <span className="font-medium text-cream/90 underline decoration-sage/40 underline-offset-4">
               Full Stack Development
@@ -64,7 +49,7 @@ export default function HeroSection() {
               />
             </a>
             <a
-              href="https://drive.google.com/file/d/1TDfI2iro8pqYln5Ncd8NvVxYJd-aymvR/view?usp=sharing" target="_blank"
+              href="https://drive.google.com/file/d/1wgg5T-YQzEpEkPyMYa4hEJ_KeCkFCJPY/view?usp=sharing" target="_blank"
               className="flex items-center gap-2 rounded-full border border-sage/30 px-7 py-3 text-sm font-semibold text-sage transition-all duration-300 hover:bg-sage/10"
             >
               <Download size={16} />
@@ -86,7 +71,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                className="group relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-dark-card border border-dark-border text-cream/70 transition-all hover:-translate-y-1 hover:border-sage hover:bg-sage/10 hover:text-sage hover:shadow-[0_8px_16px_-6px_rgba(163,186,167,0.3)]"
+              className="group relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-dark-card border border-dark-border text-cream/70 transition-all hover:-translate-y-1 hover:border-sage hover:bg-sage/10 hover:text-sage hover:shadow-lg hover:shadow-sage/10"
               >
                 <social.icon size={18} className="transition-transform group-hover:scale-110" />
               </a>
@@ -99,18 +84,18 @@ export default function HeroSection() {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="group relative mt-16 flex h-full items-center justify-center md:mt-20 md:translate-x-12 lg:translate-x-24"
+          className="group relative mt-16 flex h-full items-center justify-center md:mt-0 md:translate-x-12 lg:translate-x-24"
         >
-          {/* Glow backdrop behind the image */}
-          <div className="absolute left-1/2 top-1/2 z-0 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 animate-pulse-ring rounded-full bg-gradient-to-br from-sage/40 to-sage-dark/20 blur-[80px] transition-all duration-700 group-hover:h-[350px] group-hover:w-[350px] md:h-[500px] md:w-[500px] md:group-hover:h-[550px] md:group-hover:w-[550px] lg:h-[600px] lg:w-[600px] lg:group-hover:h-[650px] lg:group-hover:w-[650px]" />
+          {/* One controlled atmospheric accent behind the image */}
+          <div className="absolute left-1/2 top-1/2 z-0 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sage/15 blur-[120px] transition-transform duration-700 group-hover:scale-110 md:h-[520px] md:w-[520px] lg:h-[600px] lg:w-[600px]" />
           
-          <div className="relative z-10 h-[320px] w-[320px] sm:h-[400px] sm:w-[400px] md:h-[700px] md:w-[600px] lg:h-[800px] lg:w-[700px]">
+          <div className="relative z-10 h-[320px] w-[min(320px,90vw)] sm:h-[400px] sm:w-[400px] md:h-[min(700px,calc(100svh-5rem))] md:w-[min(600px,48vw)] lg:h-[min(800px,calc(100svh-4rem))] lg:w-[min(700px,46vw)]">
             <Image 
               src="/heros.png" 
               alt="Farros Rifantiarno Ramadhani"
               fill
               priority
-              className="object-contain drop-shadow-[-10px_10px_30px_rgba(20,20,20,0.8)] transition-all duration-700 ease-in-out group-hover:-translate-y-4 group-hover:scale-105 group-hover:drop-shadow-[-10px_20px_40px_rgba(163,186,167,0.2)]"
+              className="object-contain drop-shadow-[-10px_10px_30px_rgba(20,20,20,0.8)] transition-all duration-700 ease-in-out group-hover:-translate-y-4 group-hover:scale-105 group-hover:drop-shadow-[-10px_20px_40px_rgba(20,20,20,0.85)]"
               sizes="(max-width: 768px) 400px, (max-width: 1024px) 600px, 700px"
             />
           </div>
@@ -142,7 +127,7 @@ export default function HeroSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.name}
-              className="group relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-dark-card border border-dark-border text-cream/70 transition-all duration-300 hover:-translate-y-1 hover:border-sage hover:bg-sage/10 hover:text-sage hover:shadow-[0_8px_16px_-6px_rgba(163,186,167,0.3)]"
+              className="group relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-dark-card border border-dark-border text-cream/70 transition-all duration-300 hover:-translate-y-1 hover:border-sage hover:bg-sage/10 hover:text-sage hover:shadow-lg hover:shadow-sage/10"
             >
               <social.icon size={18} className="transition-transform duration-300 group-hover:scale-110" />
             </a>
