@@ -53,10 +53,6 @@ export default function SkillsSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group relative w-full max-w-[380px] overflow-hidden rounded-3xl border border-dark-border bg-dark-card p-8 transition-all duration-500 hover:-translate-y-2 hover:border-sage/40 hover:bg-dark-card/80 hover:shadow-2xl hover:shadow-sage/10"
             >
-              {/* Glow effect on hover */}
-              <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-sage/20 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="absolute inset-0 bg-gradient-to-br from-sage/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
               <div className="relative z-10">
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-sage/20 bg-dark text-sage shadow-inner shadow-sage/5 transition-all duration-500 group-hover:scale-110 group-hover:border-sage/40 group-hover:bg-sage/10">
                   <skill.icon size={32} />
@@ -64,7 +60,7 @@ export default function SkillsSection() {
                 <h3 className="mb-3 text-xl font-bold text-cream transition-colors duration-300 group-hover:text-sage">
                   {skill.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-cream/50">
+                <p className="text-sm leading-relaxed text-muted">
                   {skill.description}
                 </p>
               </div>

@@ -116,7 +116,7 @@ export default function EducationSection() {
                       className={`mb-3 inline-block rounded-full px-3 py-1 text-xs font-semibold ${
                         edu.status === "current"
                           ? "bg-sage/20 text-sage"
-                          : "bg-dark-card text-cream/50"
+                          : "bg-dark-card text-muted"
                       }`}
                     >
                       {edu.period}
@@ -128,7 +128,7 @@ export default function EducationSection() {
                     <p className="mb-3 text-sm font-medium text-sage/80">
                       {edu.degree}
                     </p>
-                    <p className="text-sm leading-relaxed text-cream/50">
+                    <p className="text-sm leading-relaxed text-muted">
                       {edu.description}
                     </p>
 
@@ -156,9 +156,6 @@ export default function EducationSection() {
             className="relative lg:sticky lg:top-24"
           >
             <div className="overflow-hidden rounded-3xl border border-dark-border bg-dark-card p-8 md:p-10">
-              {/* Decorative glow */}
-              <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-sage/10 blur-3xl" />
-
               {/* Section label */}
               <div className="relative z-10">
                 <div className="mb-6 flex items-center gap-3">
@@ -170,9 +167,9 @@ export default function EducationSection() {
 
                 {/* Paragraphs */}
                 <div className="space-y-4">
-                  <p className="text-sm leading-relaxed text-cream/60 text-justify">
-                    Dari kecil, aku emang udah suka banget sama dunia teknologi
-                    — mulai dari sering main laptop waktu TK dan SD, sampai
+                  <p className="text-sm leading-relaxed text-muted text-justify">
+                    Dari kecil, aku emang udah suka banget sama dunia teknologi,
+                    mulai dari sering main laptop waktu TK dan SD, sampai
                     akhirnya masuk ke dunia gaming yang bikin aku kepikiran:{" "}
                     <span className="text-cream/80 font-medium">
                       “Ini semua bikinnya gimana sih?”
@@ -180,7 +177,7 @@ export default function EducationSection() {
                     Dari situ rasa penasaranku makin gede, dan akhirnya aku
                     mutusin buat serius belajar IT.
                   </p>
-                  <p className="text-sm leading-relaxed text-cream/60 text-justify">
+                  <p className="text-sm leading-relaxed text-muted text-justify">
                     Sekarang aku lagi kuliah{" "}
                     <span className="font-medium text-cream/80">
                       Teknik Informatika
@@ -201,7 +198,7 @@ export default function EducationSection() {
                     di bidang AI yang beneran punya impact, bukan cuma sekadar
                     keren doang.
                   </p>
-                  <p className="text-sm leading-relaxed text-cream/60 text-justify">
+                  <p className="text-sm leading-relaxed text-muted text-justify">
                     Di luar coding, aku biasanya santai sambil dengerin musik 
                     terutama Hindia, The Weekend, dan Niki yang
                     selalu nemenin. Selain itu, aku juga rutin olahraga, mulai

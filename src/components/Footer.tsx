@@ -90,7 +90,7 @@ export default function Footer() {
             <div className="space-y-5">
               <a
                 href="mailto:farrosrifantiarno32@gmail.com"
-                className="flex items-center gap-4 text-cream/60 transition-colors hover:text-sage"
+                className="flex items-center gap-4 text-muted transition-colors hover:text-sage"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-sage/20 bg-sage/10">
                   <Mail size={18} className="text-sage" />
@@ -98,7 +98,7 @@ export default function Footer() {
                 <span className="text-sm">farrosrifantiarno32@gmail.com</span>
               </a>
               
-              <div className="flex items-center gap-4 text-cream/60">
+              <div className="flex items-center gap-4 text-muted">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-sage/20 bg-sage/10">
                   <MapPin size={18} className="text-sage" />
                 </div>
@@ -176,7 +176,7 @@ export default function Footer() {
 
       {/* Bottom bar Full Width */}
       <div className="w-full bg-dark-card border-t border-dark-border py-4 text-center mt-10">
-        <p className="text-xs text-cream/30 mt-2">
+        <p className="text-xs text-muted mt-2">
           © {new Date().getFullYear()} Farros Rifantiarno Ramadhani. All rights
           reserved.
         </p>

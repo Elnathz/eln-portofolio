@@ -5,7 +5,7 @@ import { useRef, useEffect, useState } from "react";
 
 const stats = [
   { value: 0, suffix: "+", label: "Years Experience" },
-  { value: 4, suffix: "+", label: "Projects Done" },
+  { value: 8, suffix: "+", label: "Projects Done" },
 ];
 
 function AnimatedCounter({
@@ -77,7 +77,7 @@ export default function StatsSection() {
                   suffix={stat.suffix}
                 />
               </div>
-              <p className="text-xs font-medium uppercase tracking-wider text-cream/40 md:text-sm">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted md:text-sm">
                 {stat.label}
               </p>
             </motion.div>

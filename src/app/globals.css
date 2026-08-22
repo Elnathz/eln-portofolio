@@ -2,24 +2,40 @@
 
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #E8E4CE;
-  --sage-dark: #738C82;
-  --sage: #A3BAA7;
-  --sage-light: #C4CEAB;
-  --cream: #E8E4CE;
+  --background: #0B100D;
+  --foreground: #EEF2ED;
+  --surface: #121A16;
+  --surface-raised: #1A2420;
+  --line: #2A3730;
+  --muted: #A7B4AA;
+  --accent-deep: #4F6D5C;
+  --accent: #8FB29A;
+  --accent-bright: #C3D8C3;
+
+  /* Legacy utility names map to the new semantic palette. */
+  --sage-dark: var(--accent-deep);
+  --sage: var(--accent);
+  --sage-light: var(--accent-bright);
+  --cream: var(--foreground);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
   --color-sage-dark: var(--sage-dark);
   --color-sage: var(--sage);
   --color-sage-light: var(--sage-light);
   --color-cream: var(--cream);
-  --color-dark: #0a0a0a;
-  --color-dark-card: #141414;
-  --color-dark-border: #1e1e1e;
+  --color-dark: var(--background);
+  --color-dark-card: var(--surface-raised);
+  --color-dark-border: var(--line);
   --font-sans: 'Plus Jakarta Sans', sans-serif;
   --font-mono: var(--font-geist-mono);
 }
@@ -51,7 +67,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -80,12 +96,6 @@ body {
   50% { transform: translateY(-10px); }
 }
 
-@keyframes pulse-ring {
-  0% { transform: scale(0.8); opacity: 0.5; }
-  50% { transform: scale(1); opacity: 0.3; }
-  100% { transform: scale(0.8); opacity: 0.5; }
-}
-
 .animate-fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
 }
@@ -94,28 +104,21 @@ body {
   animation: float 3s ease-in-out infinite;
 }
 
-.animate-pulse-ring {
-  animation: pulse-ring 2s ease-in-out infinite;
-}
-
 /* Glass effect */
 .glass {
-  background: rgba(20, 20, 20, 0.8);
+  background: rgba(18, 26, 22, 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(163, 186, 167, 0.1);
+  border: 1px solid rgba(238, 242, 237, 0.12);
 }
 
-/* Gradient text */
+/* Accent text stays solid so emphasis does not look like a generic gradient preset. */
 .gradient-text {
-  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 50%, var(--cream) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent);
+  -webkit-text-fill-color: var(--accent);
 }
 
 /* Section spacing */
 section {
   padding: 5rem 0;
 }
-

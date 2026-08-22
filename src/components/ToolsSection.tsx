@@ -82,7 +82,7 @@ export default function ToolsSection() {
                 className="transition-all duration-300 group-hover:scale-110"
                 style={{ color: tool.color }}
               />
-              <span className="text-xs font-medium text-cream/50 transition-colors group-hover:text-cream">
+              <span className="text-xs font-medium text-muted transition-colors group-hover:text-cream">
                 {tool.name}
               </span>
             </motion.div>
