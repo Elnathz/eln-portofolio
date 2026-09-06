@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, X, ExternalLink} from "lucide-react";
+import { ChevronLeft, ChevronRight, X, ExternalLink, Maximize2 } from "lucide-react";
 import Image from "next/image";
+import ImageLightbox from "./ImageLightbox";
 
 interface ImageLink {
   label: string;
@@ -297,6 +298,7 @@ function PhotoModal({
   onClose: () => void;
 }) {
   const [current, setCurrent] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const images = experience.images;
@@ -313,6 +315,7 @@ function PhotoModal({
 
   // Keyboard navigation
   useEffect(() => {
+    if (isLightboxOpen) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") prev();
@@ -321,7 +324,7 @@ function PhotoModal({
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isLightboxOpen]);
 
   // Touch swipe handlers
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -338,99 +341,121 @@ function PhotoModal({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-dark/90 backdrop-blur-md"
-      onClick={onClose}
-    >
+    <>
       <motion.div
-        initial={{ scale: 0.92, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.92, opacity: 0 }}
-        transition={{ duration: 0.3 }}
-        className="relative mx-4 flex w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-dark-border bg-dark-card shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-dark/90 backdrop-blur-md"
+        onClick={onClose}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-dark-border px-6 py-4">
-          <div>
-            <h3 className="text-lg font-bold text-cream">{experience.title}</h3>
-            <div className="mt-1 flex flex-col gap-1 text-xs text-muted">
-              <span>{experience.role} &middot; {experience.period}</span>
-              {(experience.credentialId || experience.credentialUrl) && (
-                <div className="flex items-center">
-                  {experience.credentialUrl ? (
-                    <a 
-                      href={experience.credentialUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="inline-flex w-fit items-center gap-1 rounded bg-sage/10 px-2 py-0.5 font-mono text-[10px] text-sage transition-colors hover:bg-sage/20 hover:text-sage-light"
-                    >
-                      {experience.credentialId ? `Credential ID: ${experience.credentialId}` : 'Lihat Sertifikat'}
-                      <ExternalLink size={10} />
-                    </a>
-                  ) : (
-                    <span className="w-fit rounded bg-dark-border/50 px-2 py-0.5 font-mono text-[10px] text-cream/70">
-                      Credential ID: {experience.credentialId}
-                    </span>
+        <motion.div
+          initial={{ scale: 0.92, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.92, opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="relative mx-4 flex w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-dark-border bg-dark-card shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between border-b border-dark-border px-6 py-4">
+            <div>
+              <h3 className="text-lg font-bold text-cream">{experience.title}</h3>
+              <div className="mt-1 flex flex-col gap-1 text-xs text-muted">
+                <span>{experience.role} &middot; {experience.period}</span>
+                {(experience.credentialId || experience.credentialUrl) && (
+                  <div className="flex items-center">
+                    {experience.credentialUrl ? (
+                      <a 
+                        href={experience.credentialUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="inline-flex w-fit items-center gap-1 rounded bg-sage/10 px-2 py-0.5 font-mono text-[10px] text-sage transition-colors hover:bg-sage/20 hover:text-sage-light"
+                      >
+                        {experience.credentialId ? `Credential ID: ${experience.credentialId}` : 'Lihat Sertifikat'}
+                        <ExternalLink size={10} />
+                      </a>
+                    ) : (
+                      <span className="w-fit rounded bg-dark-border/50 px-2 py-0.5 font-mono text-[10px] text-cream/70">
+                        Credential ID: {experience.credentialId}
+                      </span>
+                    )}
+                  </div>
                   )}
-                </div>
-                )}
+              </div>
             </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-dark text-muted transition-colors hover:bg-sage/10 hover:text-sage"
-            aria-label="Close modal"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Image viewer */}
-        <div className="relative flex w-full items-center justify-center overflow-hidden bg-dark transition-all duration-300">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -60 }}
-              transition={{ duration: 0.3 }}
-              className="relative flex w-full items-center justify-center"
+            <button
+              onClick={onClose}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-dark text-muted transition-colors hover:bg-sage/10 hover:text-sage"
+              aria-label="Close modal"
             >
-              <img
-                src={images[current].src}
-                alt={images[current].caption}
-                className="h-auto w-full max-h-[70vh] object-contain"
-              />
-            </motion.div>
-          </AnimatePresence>
+              <X size={18} />
+            </button>
+          </div>
 
-          {/* Nav arrows */}
-          {images.length > 1 && (
-            <>
-              <button
-                onClick={prev}
-                className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark/70 text-cream/80 backdrop-blur-sm transition-all hover:bg-dark hover:text-sage"
-                aria-label="Previous photo"
+          {/* Image viewer */}
+          <div 
+            className="group/img relative flex w-full cursor-zoom-in items-center justify-center overflow-hidden bg-dark transition-all duration-300"
+            onClick={() => setIsLightboxOpen(true)}
+          >
+            {/* Maximize button */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsLightboxOpen(true);
+              }}
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-dark/70 text-cream/80 backdrop-blur-sm transition-all hover:bg-dark hover:text-sage"
+              aria-label="Lihat layar penuh"
+            >
+              <Maximize2 size={18} />
+            </button>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current}
+                initial={{ opacity: 0, x: 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -60 }}
+                transition={{ duration: 0.3 }}
+                className="relative flex w-full items-center justify-center"
               >
-                <ChevronLeft size={20} />
-              </button>
-              <button
-                onClick={next}
-                className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark/70 text-cream/80 backdrop-blur-sm transition-all hover:bg-dark hover:text-sage"
-                aria-label="Next photo"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </>
-          )}
-        </div>
+                <img
+                  src={images[current].src}
+                  alt={images[current].caption}
+                  className="h-auto w-full max-h-[70vh] object-contain transition-transform duration-300 group-hover/img:scale-[1.01]"
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Nav arrows */}
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    prev();
+                  }}
+                  className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark/70 text-cream/80 backdrop-blur-sm transition-all hover:bg-dark hover:text-sage"
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    next();
+                  }}
+                  className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark/70 text-cream/80 backdrop-blur-sm transition-all hover:bg-dark hover:text-sage"
+                  aria-label="Next photo"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </>
+            )}
+          </div>
 
         {/* Caption + pagination */}
         <div className="border-t border-dark-border px-6 py-4">
@@ -465,6 +490,19 @@ function PhotoModal({
         </div>
       </motion.div>
     </motion.div>
+
+    <ImageLightbox
+      isOpen={isLightboxOpen}
+      images={images.map((img) => ({
+        src: img.src,
+        caption: img.caption,
+        alt: img.caption,
+      }))}
+      currentIndex={current}
+      onClose={() => setIsLightboxOpen(false)}
+      onIndexChange={(idx) => setCurrent(idx)}
+    />
+  </>
   );
 }
 

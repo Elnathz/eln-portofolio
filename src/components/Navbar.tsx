@@ -37,7 +37,7 @@ export default function Navbar() {
           href="#home"
           className="text-xl font-bold tracking-tight text-cream transition-colors hover:text-sage"
         >
-          Eln's<span className="text-sage">Portfolio</span>
+          Eln&apos;s<span className="text-sage">Portfolio</span>
         </a>
 
         {/* Desktop Links */}

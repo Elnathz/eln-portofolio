@@ -3,7 +3,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github, X, Maximize2 } from "lucide-react";
+import ImageLightbox from "./ImageLightbox";
 
 interface Project {
   id: string;
@@ -279,6 +280,7 @@ export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState<string>("All");
   const [modalSlide, setModalSlide] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const categories = [
@@ -305,10 +307,16 @@ export default function ProjectsSection() {
     setModalSlide((c) => (c + 1) % modalImages.length);
   }, [modalImages.length]);
 
-  // Reset modal slide on project open
-  useEffect(() => {
+  const openProject = useCallback((project: Project) => {
+    setSelectedProject(project);
     setModalSlide(0);
-  }, [selectedProject]);
+    setIsLightboxOpen(false);
+  }, []);
+
+  const closeProject = useCallback(() => {
+    setSelectedProject(null);
+    setIsLightboxOpen(false);
+  }, []);
 
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -324,15 +332,15 @@ export default function ProjectsSection() {
 
   // Keyboard navigation inside modal
   useEffect(() => {
-    if (!selectedProject) return;
+    if (!selectedProject || isLightboxOpen) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "Escape") closeProject();
       if (e.key === "ArrowLeft") prevModalImage();
       if (e.key === "ArrowRight") nextModalImage();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [selectedProject, prevModalImage, nextModalImage]);
+  }, [selectedProject, isLightboxOpen, closeProject, prevModalImage, nextModalImage]);
 
   // Touch swipe handlers for modal
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -434,7 +442,7 @@ export default function ProjectsSection() {
                 key={project.id}
                 project={project}
                 index={index}
-                onOpen={(p) => setSelectedProject(p)}
+                onOpen={openProject}
               />
             ))}
           </motion.div>
@@ -450,7 +458,7 @@ export default function ProjectsSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
+              onClick={closeProject}
               className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
             />
 
@@ -464,9 +472,24 @@ export default function ProjectsSection() {
               onTouchEnd={handleTouchEnd}
             >
               <div className="relative flex max-h-[90vh] flex-col overflow-hidden rounded-3xl border border-sage/20 bg-dark-card shadow-2xl shadow-sage/5">
+                {/* Maximize Button */}
+                {modalImages.length > 0 && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsLightboxOpen(true);
+                    }}
+                    className="absolute right-16 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-dark/60 text-cream/70 backdrop-blur-md transition-all hover:bg-sage/20 hover:text-sage"
+                    aria-label="Lihat layar penuh"
+                    title="Lihat layar penuh"
+                  >
+                    <Maximize2 size={18} />
+                  </button>
+                )}
+
                 {/* Close Button */}
                 <button
-                  onClick={() => setSelectedProject(null)}
+                  onClick={closeProject}
                   className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-dark/60 text-cream/70 backdrop-blur-md transition-all hover:bg-sage/20 hover:text-sage"
                   aria-label="Close modal"
                 >
@@ -477,7 +500,10 @@ export default function ProjectsSection() {
                 <div className="overflow-y-auto">
                   {/* Image Viewer */}
                   {modalImages.length > 0 ? (
-                    <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden bg-dark">
+                    <div 
+                      className="group/img relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden bg-dark cursor-zoom-in"
+                      onClick={() => setIsLightboxOpen(true)}
+                    >
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={modalSlide}
@@ -490,7 +516,7 @@ export default function ProjectsSection() {
                           <img
                             src={modalImages[modalSlide]}
                             alt={`${selectedProject.title} ${modalSlide + 1}`}
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]"
                           />
                         </motion.div>
                       </AnimatePresence>
@@ -596,6 +622,18 @@ export default function ProjectsSection() {
           </>
         )}
       </AnimatePresence>
+
+      {/* Fullscreen Image Lightbox */}
+      <ImageLightbox
+        isOpen={isLightboxOpen}
+        images={modalImages.map((src) => ({
+          src,
+          alt: selectedProject?.title,
+        }))}
+        currentIndex={modalSlide}
+        onClose={() => setIsLightboxOpen(false)}
+        onIndexChange={(idx) => setModalSlide(idx)}
+      />
     </section>
   );
 }
