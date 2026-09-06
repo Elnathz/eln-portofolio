@@ -30,40 +30,15 @@ interface Experience {
 const experienceData: Experience[] = [
   {
     id: 1,
-    title: "Organisasi Siswa Intra Sekolah",
-    role: "Ketua 1 OSIS",
-    period: "2022 - 2023",
+    title: "PT Kolaborasa",
+    role: "Anggota KLP",
+    period: "2026",
     images: [
-      { src: "/experience/osis/1.webp", caption: "Pengurus Osis Masa Bakti 2022/2023" },
-      { src: "/experience/osis/2.webp", caption: "XTROFEST 62" },
-      { src: "/experience/osis/3.webp", caption: "Panitia Event 17 Agustus OSIS dan MPK " },
-      { src: "/experience/osis/4.webp", caption: "Event Latihan Dasar Kepemimpinan OSIS 2023" },
+      { src: "/experience/kolaborasa/0.jpeg", caption: "Master of Ceremony Volunteer Earth in Action x Komunitas Pinggir Jurang" }
     ],
   },
   {
     id: 2,
-    title: "English Student Organization",
-    role: "Kepala Divisi Speech",
-    period: "2023 - 2024",
-    images: [
-      { src: "/experience/eso/1.jpeg", caption: "Panitia ESO CAMP 2023", links: [{ label: "Feeds ESO CAMP", url: "https://www.instagram.com/p/Cp9D0CCSzWf/", icon: "external" }] },
-    ],
-  },
-  {
-    id: 3,
-    title: "Forum Osis Grobogan",
-    role: "Anggota Desain dan Media",
-    period: "2023 - 2024",
-    images: [
-      { src: "/experience/fog/0.jpg", caption: "Feeds/Photo Pengurus FOG 2023/2024", links: [{ label: "Instagram FOG", url: "https://www.instagram.com/p/C52HrQKyHFr/?img_index=2", icon: "external" }] },
-      { src: "/experience/fog/1.jpg", caption: "Pengurus FOG 2023/2024" },
-      { src: "/experience/fog/2.jpg", caption: "Open Recruitment GLP 2024" },
-      { src: "/experience/fog/3.jpg", caption: "Open Recruitment GLP 2024" },
-      { src: "/experience/fog/4.jpg", caption: "Pendamping Kojago 2024" },
-    ],
-  },
-  {
-    id: 4,
     title: "Himpunan Mahasiswa Teknik Informatika",
     role: "Anggota Bidang Litbang",
     period: "2024 - 2026",
@@ -82,17 +57,7 @@ const experienceData: Experience[] = [
     ],
   },
   {
-    id: 5,
-    title: "Volunteer PPK Ormawa HMTI",
-    role: "Anggota Divisi Pemasaran",
-    period: "2025",
-    images: [
-      { src: "/experience/ppko/1.jpg", caption: "Master of Ceremony Grand Opening Jendela Karya" },
-      { src: "/experience/ppko/2.jpeg", caption: "Kunjungan Pada Pelatihan Pengolahan Produk Susu Sapi(LALA)" },
-    ],
-  },
-  {
-    id: 6,
+    id: 3,
     title: "Panitia Dinus Inside 2025",
     role: "Penanggung Jawab Pendamping dan Koorlap",
     period: "2025",
@@ -104,6 +69,50 @@ const experienceData: Experience[] = [
       { src: "/experience/dinusinside/5.webp", caption: "Day 2 Dinus Inside 2026 Sebagai Koor Lapangan dan Penanggung Jawab Pendamping"},
       { src: "/experience/dinusinside/6.webp", caption: "Day 2 Dinus Inside 2026 Sebagai Koor Lapangan dan Penanggung Jawab Pendamping"},
       { src: "/experience/dinusinside/7.webp", caption: "Day 3 Dinus Inside 2026 Sebagai Koor Lapangan dan Penanggung Jawab Pendamping"},
+    ],
+  },
+  {
+    id: 4,
+    title: "Volunteer PPK Ormawa HMTI",
+    role: "Anggota Divisi Pemasaran",
+    period: "2025",
+    images: [
+      { src: "/experience/ppko/1.jpg", caption: "Master of Ceremony Grand Opening Jendela Karya" },
+      { src: "/experience/ppko/2.jpeg", caption: "Kunjungan Pada Pelatihan Pengolahan Produk Susu Sapi(LALA)" },
+    ],
+  },
+  {
+    id: 5,
+    title: "English Student Organization",
+    role: "Kepala Divisi Speech",
+    period: "2023 - 2024",
+    images: [
+      { src: "/experience/eso/1.jpeg", caption: "Panitia ESO CAMP 2023", links: [{ label: "Feeds ESO CAMP", url: "https://www.instagram.com/p/Cp9D0CCSzWf/", icon: "external" }] },
+    ],
+  },
+  {
+    id: 6,
+    title: "Forum Osis Grobogan",
+    role: "Anggota Desain dan Media",
+    period: "2023 - 2024",
+    images: [
+      { src: "/experience/fog/0.jpg", caption: "Feeds/Photo Pengurus FOG 2023/2024", links: [{ label: "Instagram FOG", url: "https://www.instagram.com/p/C52HrQKyHFr/?img_index=2", icon: "external" }] },
+      { src: "/experience/fog/1.jpg", caption: "Pengurus FOG 2023/2024" },
+      { src: "/experience/fog/2.jpg", caption: "Open Recruitment GLP 2024" },
+      { src: "/experience/fog/3.jpg", caption: "Open Recruitment GLP 2024" },
+      { src: "/experience/fog/4.jpg", caption: "Pendamping Kojago 2024" },
+    ],
+  },
+  {
+    id: 7,
+    title: "Organisasi Siswa Intra Sekolah",
+    role: "Ketua 1 OSIS",
+    period: "2022 - 2023",
+    images: [
+      { src: "/experience/osis/1.webp", caption: "Pengurus Osis Masa Bakti 2022/2023" },
+      { src: "/experience/osis/2.webp", caption: "XTROFEST 62" },
+      { src: "/experience/osis/3.webp", caption: "Panitia Event 17 Agustus OSIS dan MPK " },
+      { src: "/experience/osis/4.webp", caption: "Event Latihan Dasar Kepemimpinan OSIS 2023" },
     ],
   },
 ];

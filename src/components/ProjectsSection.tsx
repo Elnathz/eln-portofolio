@@ -1,18 +1,27 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from "lucide-react";
 
 interface Project {
   id: string;
   title: string;
   description: string;
   tags: string[];
-  image_url: string;
+  image_url: string | string[];
   live_url: string;
   github_url: string;
   category: string;
+}
+
+function getProjectImages(imageUrl?: string | string[]): string[] {
+  if (!imageUrl) return [];
+  if (Array.isArray(imageUrl)) {
+    return imageUrl.filter((url) => typeof url === "string" && url.trim().length > 0);
+  }
+  return typeof imageUrl === "string" && imageUrl.trim().length > 0 ? [imageUrl] : [];
 }
 
 const gradients = [
@@ -30,8 +39,8 @@ const projectsData: Project[] = [
     description:
       'Rangkul adalah platform pendampingan lansia (aging in place) berbasis komunitas yang menghubungkan lansia dengan Helper lokal terverifikasi oleh Koordinator RT/RW setempat. Fitur utama mencakup verifikasi hiperlokal berlapis, state machine kunjungan dengan conditional update, sistem escrow terintegrasi Midtrans dengan skema bagi hasil, dan pemantauan kondisi harian lansia (Health Snapshot) yang transparan.',
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Zod", "Shadcn UI"],
-    image_url: "",
-    live_url: "https://rangkul.vercel.app",
+    image_url: "/projects/merangkul.png",
+    live_url: "https://merangkul.vercel.app",
     github_url: "https://github.com/Elnathz/rangkul",
     category: "Web Development",
   },
@@ -107,7 +116,7 @@ const projectsData: Project[] = [
     description:
       "Aplikasi desktop Java Swing untuk mengelola bisnis reseller layanan premium melalui bot Telegram. Sistem ini mencakup katalog, stok akun, pesanan, pembayaran, member, broadcast, serta scheduler untuk memantau masa aktif dan status garansi.",
     tags: ["Java", "Java Swing", "Telegram Bots API", "MySQL", "Maven"],
-    image_url: "",
+    image_url: ["/projects/ElnPremium1.png", "/projects/ElnPremium2.png", "/projects/ElnPremium3.png"],
     live_url: "",
     github_url: "https://github.com/Elnathz/TelegramResellerBot",
     category: "Desktop Development",
@@ -118,16 +127,159 @@ const projectsData: Project[] = [
     description:
       "Aplikasi manajemen kas RT berbasis web untuk mencatat iuran, memantau tunggakan, memverifikasi pembayaran, mengelola pengeluaran, dan menyusun laporan keuangan dengan role Pengurus dan Warga.",
     tags: ["CodeIgniter 4", "PHP", "MySQL", "Bootstrap 5", "PHPUnit"],
-    image_url: "",
+    image_url: ["/projects/kaskita1.png", "/projects/kaskita2.png"],
     live_url: "",
     github_url: "https://github.com/Elnathz/kas-kita",
     category: "Web Development",
   },
 ];
 
+// ─── Card with auto-sliding images ───────────────────────────────────
+function ProjectCard({
+  project,
+  index,
+  onOpen,
+}: {
+  project: Project;
+  index: number;
+  onOpen: (project: Project) => void;
+}) {
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const images = getProjectImages(project.image_url);
+
+  const next = useCallback(() => {
+    if (images.length <= 1) return;
+    setSlide((s) => (s + 1) % images.length);
+  }, [images.length]);
+
+  useEffect(() => {
+    if (paused || images.length <= 1) return;
+    const id = setInterval(next, 3500);
+    return () => clearInterval(id);
+  }, [paused, next, images.length]);
+
+  return (
+    <motion.div
+      onClick={() => onOpen(project)}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: index * 0.05 }}
+      className="group cursor-pointer"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+    >
+      <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-dark-border bg-dark-card transition-all duration-300 hover:-translate-y-2 hover:border-sage/40 hover:shadow-xl hover:shadow-sage/5">
+        {/* Project Image */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-dark">
+          {images.length > 0 ? (
+            <>
+              {images.map((img, i) => (
+                <div
+                  key={img}
+                  className={`absolute inset-0 transition-all duration-700 ease-in-out ${
+                    i === slide
+                      ? "scale-100 opacity-100"
+                      : "scale-105 opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <Image
+                    src={img}
+                    alt={`${project.title} - ${i + 1}`}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                </div>
+              ))}
+
+              {/* Slide dots */}
+              {images.length > 1 && (
+                <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 pointer-events-none">
+                  {images.map((_, i) => (
+                    <span
+                      key={i}
+                      className={`block h-1.5 rounded-full transition-all duration-300 ${
+                        i === slide
+                          ? "w-5 bg-sage"
+                          : "w-1.5 bg-cream/30"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <div
+              className={`absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br ${gradients[index % gradients.length]}`}
+            >
+              <span className="text-[10px] font-bold uppercase tracking-widest text-sage/80">Sedang Dikembangkan</span>
+            </div>
+          )}
+          {/* Overlay Gradient */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-card via-transparent to-transparent opacity-80" />
+        </div>
+
+        {/* Project Info */}
+        <div className="flex flex-1 flex-col p-6">
+          <h3 className="mb-2 text-xl font-bold text-cream transition-colors group-hover:text-sage">
+            {project.title}
+          </h3>
+
+          {project.description && (
+            <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-muted">
+              {project.description}
+            </p>
+          )}
+
+          {/* Tags */}
+          <div className="mt-auto flex flex-wrap gap-2">
+            {project.tags?.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-sage/10 bg-sage/5 px-2.5 py-1 text-xs font-medium text-sage/80"
+              >
+                {tag}
+              </span>
+            ))}
+            {project.tags && project.tags.length > 3 && (
+              <span className="flex items-center rounded-full border border-dark-border bg-dark px-2.5 py-1 text-xs font-medium text-muted">
+                +{project.tags.length - 3}
+              </span>
+            )}
+          </div>
+
+          {/* Links Availability Indicators */}
+          {(project.live_url || project.github_url) && (
+            <div className="mt-4 flex flex-wrap items-center gap-3 pt-3 border-t border-dark-border/40 text-[11px] font-medium text-muted">
+              {project.live_url && (
+                <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
+                  <ExternalLink size={12} className="text-sage" />
+                  <span>Live Preview</span>
+                </span>
+              )}
+              {project.github_url && (
+                <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
+                  <Github size={12} className="text-muted group-hover:text-sage/60" />
+                  <span>Source Code</span>
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState<string>("All");
+  const [modalSlide, setModalSlide] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   const categories = [
     "All",
@@ -141,6 +293,23 @@ export default function ProjectsSection() {
     ? projectsData 
     : projectsData.filter((p) => p.category === activeTab);
 
+  const modalImages = selectedProject ? getProjectImages(selectedProject.image_url) : [];
+
+  const prevModalImage = useCallback(() => {
+    if (modalImages.length <= 1) return;
+    setModalSlide((c) => (c - 1 + modalImages.length) % modalImages.length);
+  }, [modalImages.length]);
+
+  const nextModalImage = useCallback(() => {
+    if (modalImages.length <= 1) return;
+    setModalSlide((c) => (c + 1) % modalImages.length);
+  }, [modalImages.length]);
+
+  // Reset modal slide on project open
+  useEffect(() => {
+    setModalSlide(0);
+  }, [selectedProject]);
+
   // Prevent background scrolling when modal is open
   useEffect(() => {
     if (selectedProject) {
@@ -152,6 +321,33 @@ export default function ProjectsSection() {
       document.body.style.overflow = "unset";
     };
   }, [selectedProject]);
+
+  // Keyboard navigation inside modal
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+      if (e.key === "ArrowLeft") prevModalImage();
+      if (e.key === "ArrowRight") nextModalImage();
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [selectedProject, prevModalImage, nextModalImage]);
+
+  // Touch swipe handlers for modal
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(diff) > 50) {
+      if (diff < 0) nextModalImage();
+      else prevModalImage();
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <section id="projects" className="bg-dark relative">
@@ -234,83 +430,12 @@ export default function ProjectsSection() {
             className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filteredProjects.map((project, index) => (
-              <motion.div
-                onClick={() => setSelectedProject(project)}
+              <ProjectCard
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
-                className="group cursor-pointer"
-              >
-              <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-dark-border bg-dark-card transition-all duration-300 hover:-translate-y-2 hover:border-sage/40 hover:shadow-xl hover:shadow-sage/5">
-                {/* Project Image */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-dark">
-                  {project.image_url ? (
-                    <img
-                      src={project.image_url}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div
-                      className={`absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br ${gradients[index % gradients.length]}`}
-                    >
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-sage/80">Sedang Dikembangkan</span>
-                    </div>
-                  )}
-                  {/* Overlay Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-card via-transparent to-transparent opacity-80" />
-                </div>
-
-                {/* Project Info */}
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="mb-2 text-xl font-bold text-cream transition-colors group-hover:text-sage">
-                    {project.title}
-                  </h3>
-
-                  {project.description && (
-                    <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-muted">
-                      {project.description}
-                    </p>
-                  )}
-
-                  {/* Tags */}
-                  <div className="mt-auto flex flex-wrap gap-2">
-                    {project.tags?.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-sage/10 bg-sage/5 px-2.5 py-1 text-xs font-medium text-sage/80"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    {project.tags && project.tags.length > 3 && (
-                      <span className="flex items-center rounded-full border border-dark-border bg-dark px-2.5 py-1 text-xs font-medium text-muted">
-                        +{project.tags.length - 3}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Links Availability Indicators */}
-                  {(project.live_url || project.github_url) && (
-                    <div className="mt-4 flex flex-wrap items-center gap-3 pt-3 border-t border-dark-border/40 text-[11px] font-medium text-muted">
-                      {project.live_url && (
-                        <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
-                          <ExternalLink size={12} className="text-sage" />
-                          <span>Live Preview</span>
-                        </span>
-                      )}
-                      {project.github_url && (
-                        <span className="flex items-center gap-1 transition-colors group-hover:text-sage/80">
-                          <Github size={12} className="text-muted group-hover:text-sage/60" />
-                          <span>Source Code</span>
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+                project={project}
+                index={index}
+                onOpen={(p) => setSelectedProject(p)}
+              />
             ))}
           </motion.div>
         </AnimatePresence>
@@ -335,27 +460,76 @@ export default function ProjectsSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="fixed left-1/2 top-1/2 z-50 w-full max-w-2xl -translate-x-1/2 -translate-y-1/2 p-4 outline-none"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
             >
               <div className="relative flex max-h-[90vh] flex-col overflow-hidden rounded-3xl border border-sage/20 bg-dark-card shadow-2xl shadow-sage/5">
                 {/* Close Button */}
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-dark/60 text-cream/70 backdrop-blur-md transition-all hover:bg-sage/20 hover:text-sage"
+                  className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-dark/60 text-cream/70 backdrop-blur-md transition-all hover:bg-sage/20 hover:text-sage"
+                  aria-label="Close modal"
                 >
                   <X size={20} />
                 </button>
 
                 {/* Modal Scrollable Content */}
                 <div className="overflow-y-auto">
-                  {/* Image Cover */}
-                  {selectedProject.image_url ? (
-                    <div className="relative aspect-[21/9] w-full bg-dark">
-                      <img
-                        src={selectedProject.image_url}
-                        alt={selectedProject.title}
-                        className="h-full w-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent" />
+                  {/* Image Viewer */}
+                  {modalImages.length > 0 ? (
+                    <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden bg-dark">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={modalSlide}
+                          initial={{ opacity: 0, x: 40 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -40 }}
+                          transition={{ duration: 0.3 }}
+                          className="relative h-full w-full"
+                        >
+                          <img
+                            src={modalImages[modalSlide]}
+                            alt={`${selectedProject.title} ${modalSlide + 1}`}
+                            className="h-full w-full object-cover"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+
+                      {/* Gradient overlay */}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-card to-transparent" />
+
+                      {/* Nav arrows */}
+                      {modalImages.length > 1 && (
+                        <>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              prevModalImage();
+                            }}
+                            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark/70 text-cream/80 backdrop-blur-sm transition-all hover:bg-dark hover:text-sage"
+                            aria-label="Previous photo"
+                          >
+                            <ChevronLeft size={20} />
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              nextModalImage();
+                            }}
+                            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-dark/70 text-cream/80 backdrop-blur-sm transition-all hover:bg-dark hover:text-sage"
+                            aria-label="Next photo"
+                          >
+                            <ChevronRight size={20} />
+                          </button>
+
+                          {/* Slide Counter (no caption, as requested) */}
+                          <div className="absolute bottom-4 right-4 z-10 flex shrink-0 items-center justify-center rounded-full bg-dark/80 px-3 py-1 ring-1 ring-sage/30 backdrop-blur-sm">
+                            <span className="text-xs font-semibold tracking-wider text-sage">
+                              {modalSlide + 1} / {modalImages.length}
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
                   ) : (
                     <div className="relative flex aspect-[21/9] w-full flex-col items-center justify-center bg-gradient-to-br from-dark-card to-dark">
@@ -364,7 +538,7 @@ export default function ProjectsSection() {
                     </div>
                   )}
 
-                  <div className="p-8 pt-0">
+                  <div className="p-8 pt-6">
                     <h2 className="mb-4 text-2xl font-bold text-cream md:text-3xl">
                       {selectedProject.title}
                     </h2>
