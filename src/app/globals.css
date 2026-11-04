@@ -122,3 +122,19 @@ body {
 section {
   padding: 5rem 0;
 }
+
+@media print {
+  html:has([data-invoice-workspace]),
+  body:has([data-invoice-workspace]) {
+    background: #fff !important;
+    color: #111 !important;
+    overflow: visible !important;
+    font-size: 12px !important;
+  }
+
+  body:has([data-invoice-workspace]) > div {
+    display: block !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+}

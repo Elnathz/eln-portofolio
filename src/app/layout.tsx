@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -36,9 +34,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <div className="relative flex min-h-screen flex-col overflow-x-hidden w-full">
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          {children}
         </div>
       </body>
     </html>
