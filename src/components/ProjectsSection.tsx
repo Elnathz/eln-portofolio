@@ -35,6 +35,28 @@ const gradients = [
 // Hardcoded projects data
 const projectsData: Project[] = [
   {
+    id: "11",
+    title: "CryptoForge",
+    description:
+      "Sedang dikembangkan: platform edukasi kripto berbasis membership dengan rancangan enam kategori akses, integrasi pembayaran Midtrans dan NOWPayments, dashboard pasar, jurnal trading, kurikulum premium, serta otomasi berita berbasis AI dan Telegram.",
+    tags: ["Laravel 13", "Vue 3", "Tailwind CSS", "Inertia.js", "MySQL", "Redis", "Docker"],
+    image_url: "",
+    live_url: "",
+    github_url: "",
+    category: "Web Development",
+  },
+  {
+    id: "12",
+    title: "Kolaborasa Muda Indonesia",
+    description:
+      "Website organisasi yang mencakup profil perusahaan, publikasi program dan kegiatan, pendaftaran peserta, pengelolaan artikel, serta formulir komunikasi dengan antarmuka responsif.",
+    tags: ["HTML", "CSS", "Node.js", "Firebase", "MongoDB"],
+    image_url: "/projects/kolaborasamuda.png",
+    live_url: "https://kolaborasamuda.id",
+    github_url: "",
+    category: "Web Development",
+  },
+  {
     id: "1",
     title: "Rangkul",
     description:
@@ -217,7 +239,7 @@ function ProjectCard({
             <div
               className={`absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br ${gradients[index % gradients.length]}`}
             >
-              <span className="text-[10px] font-bold uppercase tracking-widest text-sage/80">Sedang Dikembangkan</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-sage/80">Pratinjau belum tersedia</span>
             </div>
           )}
           {/* Overlay Gradient */}
@@ -559,7 +581,7 @@ export default function ProjectsSection() {
                     </div>
                   ) : (
                     <div className="relative flex aspect-[21/9] w-full flex-col items-center justify-center bg-gradient-to-br from-dark-card to-dark">
-                      <span className="text-xs font-bold uppercase tracking-widest text-sage/80">Sedang Dikembangkan</span>
+                      <span className="text-xs font-bold uppercase tracking-widest text-sage/80">Pratinjau belum tersedia</span>
                       <div className="absolute inset-0 bg-gradient-to-t from-dark-card to-transparent" />
                     </div>
                   )}
