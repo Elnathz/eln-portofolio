@@ -4,8 +4,8 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
 const stats = [
-  { value: 0, suffix: "+", label: "Years Experience" },
-  { value: 8, suffix: "+", label: "Projects Done" },
+  { value: 1, suffix: "+", label: "Years Experience" },
+  { value: 11, suffix: "+", label: "Projects Done" },
 ];
 
 function AnimatedCounter({
