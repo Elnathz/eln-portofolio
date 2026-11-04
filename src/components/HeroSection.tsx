@@ -49,7 +49,7 @@ export default function HeroSection() {
               />
             </a>
             <a
-              href="https://drive.google.com/file/d/1wgg5T-YQzEpEkPyMYa4hEJ_KeCkFCJPY/view?usp=sharing" target="_blank"
+              href="https://drive.google.com/file/d/1byCOh-Z9FMk8nQRmUPKPIDyo3wRF9pLs/view?usp=sharing" target="_blank"
               className="flex items-center gap-2 rounded-full border border-sage/30 px-7 py-3 text-sm font-semibold text-sage transition-all duration-300 hover:bg-sage/10"
             >
               <Download size={16} />
