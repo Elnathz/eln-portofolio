@@ -35,6 +35,17 @@ const gradients = [
 // Hardcoded projects data
 const projectsData: Project[] = [
   {
+    id: "13",
+    title: "Pulih",
+    description:
+      "Sedang dikembangkan: aplikasi web pendamping pemulihan dari judi online untuk orang dewasa di Indonesia dengan arsitektur monorepo (Next.js dan NestJS). Mencakup edukasi dan kalkulator pengeluaran (Kenali Judol), check-in harian dengan catatan terenkripsi dan milestone (Nyala), panduan penanganan dorongan non-klinis (Jeda), refleksi anonim (Kenali Diri), dashboard pemulihan, serta Ruang Cerita dengan kontrol moderasi dan kill switch.",
+    tags: ["Next.js", "NestJS", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Supabase", "Docker"],
+    image_url: "",
+    live_url: "",
+    github_url: "",
+    category: "Web Development",
+  },
+  {
     id: "11",
     title: "CryptoForge",
     description:
