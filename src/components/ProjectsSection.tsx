@@ -57,7 +57,7 @@ const projectsData: Project[] = [
       "/projects/facedetection-latency.png",
     ],
     live_url: "",
-    github_url: "https://github.com/Elnathz/FaceDetection_FastMtCNN_MediaPipe",
+    github_url: "https://github.com/Elnathz/FaceDetection_MTCNN_MediaPipe",
     category: "Machine Learning",
   },
   {
