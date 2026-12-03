@@ -5,7 +5,7 @@ import { useRef, useEffect, useState } from "react";
 
 const stats = [
   { value: 1, suffix: "+", label: "Years Experience" },
-  { value: 11, suffix: "+", label: "Projects Done" },
+  { value: 12, suffix: "+", label: "Projects Done" },
 ];
 
 function AnimatedCounter({

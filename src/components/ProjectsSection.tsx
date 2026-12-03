@@ -35,26 +35,30 @@ const gradients = [
 // Hardcoded projects data
 const projectsData: Project[] = [
   {
-    id: "13",
-    title: "Pulih",
+    id: "15",
+    title: "SisaRasa",
     description:
-      "Sedang dikembangkan: aplikasi web pendamping pemulihan dari judi online untuk orang dewasa di Indonesia dengan arsitektur monorepo (Next.js dan NestJS). Mencakup edukasi dan kalkulator pengeluaran (Kenali Judol), check-in harian dengan catatan terenkripsi dan milestone (Nyala), panduan penanganan dorongan non-klinis (Jeda), refleksi anonim (Kenali Diri), dashboard pemulihan, serta Ruang Cerita dengan kontrol moderasi dan kill switch.",
-    tags: ["Next.js", "NestJS", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Supabase", "Docker"],
-    image_url: "",
+      "Sistem pencarian resep masakan Indonesia berbasis bahan yang tersedia di dapur pada korpus 68.745 resep. Mencakup parser normalisasi bahan sehari-hari (seperti bamer, baput, cabe rawit), pemisahan bahan inti vs bumbu dasar, saran ejaan typo otomatis (30/30 kasus tepat tanpa saran keliru), serta evaluasi perbandingan empat model retrieval (Set-Overlap, TF-IDF Cosine, BM25, dan SisaRasa Hybrid) dengan nDCG@10 tertinggi 0.9379 pada Set-Overlap dan 0.9219 pada Hybrid. Dilengkapi aplikasi web FastAPI dan Next.js di branch deployment.",
+    tags: ["Python", "Information Retrieval", "BM25", "TF-IDF", "FastAPI", "Next.js", "scikit-learn"],
+    image_url: ["/projects/sisarasa-metrics.png", "/projects/sisarasa-eda.png"],
     live_url: "",
-    github_url: "",
-    category: "Web Development",
+    github_url: "https://github.com/Elnathz/sisarasa",
+    category: "Machine Learning",
   },
   {
-    id: "11",
-    title: "CryptoForge",
+    id: "14",
+    title: "Face Detection Benchmark: MTCNN vs MediaPipe",
     description:
-      "Sedang dikembangkan: platform edukasi kripto berbasis membership dengan rancangan enam kategori akses, integrasi pembayaran Midtrans dan NOWPayments, dashboard pasar, jurnal trading, kurikulum premium, serta otomasi berita berbasis AI dan Telegram.",
-    tags: ["Laravel 13", "Vue 3", "Tailwind CSS", "Inertia.js", "MySQL", "Redis", "Docker"],
-    image_url: "",
+      "Studi komparatif performa MTCNN (facenet-pytorch) dan MediaPipe Face Detection pada 150 kondisi citra wajah (15 foto sumber x 10 skenario normal dan degradasi visual terkontrol) untuk naskah Jurnal Buana Informatika. Pada ambang IoU 0.50, MTCNN mencapai Recall 1.0000 dan F1 0.9772, sementara MediaPipe mencapai Precision 0.9930 dan F1 0.9693 dengan inferensi CPU rata-rata 5.39 ms/citra (14.4x lebih cepat dari MTCNN 77.58 ms). Dilengkapi analisis paired bootstrap 95% CI dan koreksi konvensi bounding box leave-one-photo-out pada IoU 0.75.",
+    tags: ["Python", "PyTorch", "MediaPipe", "MTCNN", "OpenCV", "Computer Vision", "Jupyter Notebook"],
+    image_url: [
+      "/projects/facedetection-metrics.png",
+      "/projects/facedetection-heatmap.png",
+      "/projects/facedetection-latency.png",
+    ],
     live_url: "",
-    github_url: "",
-    category: "Web Development",
+    github_url: "https://github.com/Elnathz/FaceDetection_FastMtCNN_MediaPipe",
+    category: "Machine Learning",
   },
   {
     id: "12",
@@ -164,6 +168,28 @@ const projectsData: Project[] = [
     image_url: ["/projects/kaskita1.png", "/projects/kaskita2.png"],
     live_url: "",
     github_url: "https://github.com/Elnathz/kas-kita",
+    category: "Web Development",
+  },
+  {
+    id: "13",
+    title: "Pulih",
+    description:
+      "Sedang dikembangkan: aplikasi web pendamping pemulihan dari judi online untuk orang dewasa di Indonesia dengan arsitektur monorepo (Next.js dan NestJS). Mencakup edukasi dan kalkulator pengeluaran (Kenali Judol), check-in harian dengan catatan terenkripsi dan milestone (Nyala), panduan penanganan dorongan non-klinis (Jeda), refleksi anonim (Kenali Diri), dashboard pemulihan, serta Ruang Cerita dengan kontrol moderasi dan kill switch.",
+    tags: ["Next.js", "NestJS", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Supabase", "Docker"],
+    image_url: "",
+    live_url: "",
+    github_url: "",
+    category: "Web Development",
+  },
+  {
+    id: "11",
+    title: "CryptoForge",
+    description:
+      "Sedang dikembangkan: platform edukasi kripto berbasis membership dengan rancangan enam kategori akses, integrasi pembayaran Midtrans dan NOWPayments, dashboard pasar, jurnal trading, kurikulum premium, serta otomasi berita berbasis AI dan Telegram.",
+    tags: ["Laravel 13", "Vue 3", "Tailwind CSS", "Inertia.js", "MySQL", "Redis", "Docker"],
+    image_url: "",
+    live_url: "",
+    github_url: "",
     category: "Web Development",
   },
 ];
